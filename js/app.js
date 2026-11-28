@@ -37,13 +37,13 @@
   });
 
   const scrollParam = new URLSearchParams(window.location.search).get('scrollto');
-  if (scrollParam) {
+  if (scrollParam && /^[a-zA-Z0-9_-]{1,64}$/.test(scrollParam)) {
     document.documentElement.style.scrollBehavior = 'auto';
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
-    const targetEl = document.getElementById(scrollParam) || document.querySelector('.' + scrollParam);
+    const targetEl = document.getElementById(scrollParam) || document.getElementsByClassName(scrollParam)[0];
     if (targetEl) {
       window.scrollTo(0, targetEl.offsetTop - 80);
-    } else {
+    } else if (/^\d{1,5}$/.test(scrollParam)) {
       window.scrollTo(0, parseInt(scrollParam, 10));
     }
   }
@@ -75,67 +75,35 @@
   }
 
   /* ==========================================================================
-     3. Ambient Web Audio Synthesizer (Luxury Sound Design)
-     ========================================================================== */
-  let audioCtx = null;
-  let soundEnabled = false;
-  const soundToggle = document.querySelector('.sound-toggle');
-
-  const initAudio = () => {
-    if (!audioCtx) {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (AudioContext) audioCtx = new AudioContext();
-    }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-  };
-
-  const playChime = (freq = 880, type = 'sine', duration = 0.08, gainVal = 0.04) => {
-    if (!soundEnabled || !audioCtx) return;
-    try {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
-    } catch (e) {}
-  };
-
-  if (soundToggle) {
-    soundToggle.addEventListener('click', () => {
-      initAudio();
-      soundEnabled = !soundEnabled;
-      soundToggle.classList.toggle('active', soundEnabled);
-      const textNode = soundToggle.querySelector('.sound-text');
-      if (textNode) textNode.textContent = soundEnabled ? 'Audio: On' : 'Audio: Off';
-      if (soundEnabled) playChime(640, 'sine', 0.15, 0.06);
-    });
-  }
-
-  /* ==========================================================================
      4. Intersection Observer for Scroll Reveals & Counters
      ========================================================================== */
   const reveals = document.querySelectorAll('.reveal');
+  const triggerReveal = (el) => {
+    el.classList.add('in');
+    const counters = el.querySelectorAll('[data-counter]');
+    counters.forEach(counter => animateCounter(counter));
+  };
+
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          const counters = entry.target.querySelectorAll('[data-counter]');
-          counters.forEach(counter => animateCounter(counter));
+          triggerReveal(entry.target);
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.02, rootMargin: '200px' });
-    reveals.forEach(el => revealObserver.observe(el));
+    }, { threshold: 0.01, rootMargin: '300px 0px 150px 0px' });
+    
+    reveals.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 150) {
+        triggerReveal(el);
+      } else {
+        revealObserver.observe(el);
+      }
+    });
   } else {
-    reveals.forEach(el => el.classList.add('in'));
+    reveals.forEach(el => triggerReveal(el));
   }
 
   function animateCounter(el) {
@@ -166,6 +134,11 @@
     let ringY = mouseY;
 
     window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || window.innerWidth <= 1040) {
+        cursor.classList.remove('on');
+        ring.classList.remove('on');
+        return;
+      }
       mouseX = e.clientX;
       mouseY = e.clientY;
       cursor.classList.add('on');
@@ -195,7 +168,6 @@
     document.querySelectorAll('a, button, .service, .work-item, .mode-btn').forEach(el => {
       el.addEventListener('mouseenter', () => {
         ring.classList.add('hover');
-        playChime(1100, 'sine', 0.04, 0.015);
       });
       el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
     });
@@ -224,7 +196,6 @@
         btn.style.transform = '';
       });
       btn.addEventListener('click', () => {
-        playChime(520, 'triangle', 0.12, 0.05);
       });
     });
   }
@@ -257,17 +228,23 @@
   const velocityVal = document.querySelector('#calc-velocity');
 
   if (budgetRange && budgetVal) {
+    const formatINR = (amount) => {
+      if (amount >= 10000000) return `₹${(amount / 10000000).toFixed(1)} Cr+`;
+      if (amount >= 100000) return `₹${(amount / 100000).toFixed(1)} Lakh+`;
+      return `₹${amount.toLocaleString('en-IN')}`;
+    };
+
     const updateROI = () => {
       const budget = parseInt(budgetRange.value, 10);
-      budgetVal.textContent = `$${budget.toLocaleString()}/mo`;
+      budgetVal.textContent = `₹${budget.toLocaleString('en-IN')}/mo`;
 
-      // Mathematical projections based on luxury digital benchmarks
-      const multiplier = budget >= 50000 ? 5.8 : budget >= 25000 ? 5.2 : 4.6;
-      const pipeline = Math.round(budget * multiplier * 2.8);
-      const leads = Math.round((budget / 185) * (1 + (budget / 100000) * 0.2));
-      const velocityScore = Math.min(99.4, (88 + (budget / 100000) * 11)).toFixed(1);
+      // Projections based on Indian SMB and regional campaigns
+      const multiplier = budget >= 100000 ? 5.6 : budget >= 50000 ? 5.0 : 4.4;
+      const pipeline = Math.round(budget * multiplier * 3);
+      const leads = Math.max(15, Math.round((budget / 450) * (1 + (budget / 200000) * 0.2)));
+      const velocityScore = Math.min(99.2, (86 + (budget / 200000) * 12)).toFixed(1);
 
-      if (pipelineVal) pipelineVal.textContent = `$${(pipeline / 1000).toFixed(0)}k+`;
+      if (pipelineVal) pipelineVal.textContent = formatINR(pipeline);
       if (leadsVal) leadsVal.textContent = `${leads}`;
       if (roasVal) roasVal.textContent = `${multiplier.toFixed(1)}x`;
       if (velocityVal) velocityVal.textContent = `${velocityScore}%`;
@@ -277,8 +254,16 @@
   }
 
   /* ==========================================================================
-     8. VIP Consultation Modal Drawer & WhatsApp Direct Dispatch
+     8. Consultation Modal Drawer & Safe WhatsApp Dispatch
      ========================================================================== */
+  const cleanText = (val, maxLen = 200) =>
+    String(val || '')
+      .replace(/[\u0000-\u001F\u007F]/g, ' ')
+      .trim()
+      .slice(0, maxLen);
+
+  const isValidPhone = (phone) => /[0-9]{7,15}/.test(phone.replace(/[\s\-+()]/g, ''));
+
   const modalBackdrop = document.querySelector('#vip-modal-backdrop');
   const modalOpenBtns = document.querySelectorAll('.open-vip-modal');
   const modalCloseBtn = document.querySelector('.vip-modal-close');
@@ -288,7 +273,6 @@
     if (modalBackdrop) {
       modalBackdrop.classList.add('open');
       document.body.style.overflow = 'hidden';
-      playChime(780, 'sine', 0.1, 0.05);
     }
   };
 
@@ -318,29 +302,29 @@
     vipForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(vipForm);
-      const name = String(fd.get('name') || '').trim();
-      const brand = String(fd.get('brand') || '').trim();
-      const phone = String(fd.get('phone') || '').trim();
-      const budget = String(fd.get('budget') || '$25k - $50k');
-      const scope = String(fd.get('scope') || 'Omnichannel Growth Engine');
-      const details = String(fd.get('details') || '').trim();
+      const name = cleanText(fd.get('name'), 100);
+      const brand = cleanText(fd.get('brand'), 120);
+      const phone = cleanText(fd.get('phone'), 25);
+      const budget = cleanText(fd.get('budget'), 80) || '₹30,000 - ₹60,000 / month';
+      const scope = cleanText(fd.get('scope'), 120) || 'Full Digital Marketing';
+      const details = cleanText(fd.get('details'), 600);
 
-      if (!name || !phone) {
-        alert('Please provide your name and direct phone/WhatsApp number.');
+      if (!name || !isValidPhone(phone)) {
+        alert('Please enter your name and a valid phone or WhatsApp number.');
         return;
       }
 
       const msg = [
-        '✨ *LevelUpX — VIP Project Brief*',
+        '*LevelUpX — New Project Inquiry*',
         '--------------------------------',
-        `👤 *Executive:* ${name}`,
-        `🏢 *Brand / Company:* ${brand || 'Private Entity'}`,
-        `📞 *Direct Line:* ${phone}`,
-        `💎 *Growth Capital:* ${budget}`,
-        `🎯 *Strategic Scope:* ${scope}`,
-        `📝 *Brief Overview:* ${details || 'Comprehensive growth system consultation requested.'}`,
+        `*Name:* ${name}`,
+        `*Business:* ${brand || 'Not provided'}`,
+        `*Phone / WhatsApp:* ${phone}`,
+        `*Monthly Budget:* ${budget}`,
+        `*Service Needed:* ${scope}`,
+        `*Details:* ${details || 'Requesting a free marketing audit and plan.'}`,
         '--------------------------------',
-        'Direct inquiry initiated via LevelUpX Portal.'
+        'Sent from levelupx.xo.je'
       ].join('\n');
 
       window.open(`https://wa.me/919608949100?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
@@ -354,19 +338,19 @@
     standardForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const d = new FormData(standardForm);
-      const name = String(d.get('name') || '').trim();
-      const business = String(d.get('business') || '').trim();
-      const phone = String(d.get('phone') || '').trim();
-      const service = String(d.get('service') || '').trim();
-      const message = String(d.get('message') || '').trim();
+      const name = cleanText(d.get('name'), 100);
+      const business = cleanText(d.get('business'), 120);
+      const phone = cleanText(d.get('phone'), 25);
+      const service = cleanText(d.get('service'), 120);
+      const message = cleanText(d.get('message'), 800);
 
-      if (!name || !phone || !message) {
-        alert('Please complete your name, phone number, and message.');
+      if (!name || !isValidPhone(phone) || !message) {
+        alert('Please enter your name, a valid phone number, and your message.');
         return;
       }
 
       const t = [
-        '🏛️ *LevelUpX Consultation Request*',
+        '*LevelUpX — Contact Form Inquiry*',
         '',
         `*Name:* ${name}`,
         `*Business:* ${business || 'Not provided'}`,
@@ -398,7 +382,6 @@
         btn.classList.add('active');
         currentMode = btn.getAttribute('data-mode') || 'orbital';
         generateParticles();
-        playChime(950, 'triangle', 0.08, 0.03);
       });
     });
 
