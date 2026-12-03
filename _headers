@@ -8,3 +8,11 @@
   Cross-Origin-Resource-Policy: same-origin
   X-Permitted-Cross-Domain-Policies: none
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://wa.me; upgrade-insecure-requests;
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cross-Origin-Resource-Policy: cross-origin
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cross-Origin-Resource-Policy: cross-origin
