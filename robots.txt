@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Canonical XML Sitemap
-Sitemap: https://levelupx.xo.je/sitemap.xml
+Sitemap: https://levelupx.pages.dev/sitemap.xml

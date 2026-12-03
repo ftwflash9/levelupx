@@ -324,7 +324,7 @@
         `*Service Needed:* ${scope}`,
         `*Details:* ${details || 'Requesting a free marketing audit and plan.'}`,
         '--------------------------------',
-        'Sent from levelupx.xo.je'
+        'Sent from levelupx.pages.dev'
       ].join('\n');
 
       window.open(`https://wa.me/919608949100?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
