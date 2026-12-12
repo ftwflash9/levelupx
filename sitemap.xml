@@ -2,91 +2,157 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://levelupx.pages.dev/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://levelupx.pages.dev/services/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://levelupx.pages.dev/services/seo/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://levelupx.pages.dev/services/google-ads/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://levelupx.pages.dev/services/meta-ads/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://levelupx.pages.dev/services/website-design/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://levelupx.pages.dev/services/digital-marketing/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://levelupx.pages.dev/services/social-media/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://levelupx.pages.dev/work/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://levelupx.pages.dev/blog/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://levelupx.pages.dev/blog/google-search-zero-click-ai-overviews-seo/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://levelupx.pages.dev/blog/instagram-reels-vs-static-ads-whatsapp-leads/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://levelupx.pages.dev/blog/google-ads-negative-keywords-waste-india/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://levelupx.pages.dev/blog/website-speed-4g-mobile-bounce-rate/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://levelupx.pages.dev/blog/google-business-profile-ranking-mistakes/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://levelupx.pages.dev/blog/whatsapp-lead-response-time-conversion/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://levelupx.pages.dev/blog/seo-vs-google-ads-inr-budget-split/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://levelupx.pages.dev/blog/meta-lead-forms-vs-landing-page-quality/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://levelupx.pages.dev/blog/simple-ga4-call-tracking-small-business/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://levelupx.pages.dev/blog/agency-account-ownership-red-flags/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://levelupx.pages.dev/process/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://levelupx.pages.dev/about/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://levelupx.pages.dev/faq/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://levelupx.pages.dev/contact/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://levelupx.pages.dev/legal/privacy/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://levelupx.pages.dev/legal/terms/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

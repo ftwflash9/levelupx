@@ -1,17 +1,29 @@
 # LevelUpX
 
-> LevelUpX is an Indian digital marketing agency led by Digital Marketing Expert Durjoy, serving local and regional businesses across West Bengal, Jharkhand, and Bihar (Kolkata, Siliguri, Ranchi, Jamshedpur, Dhanbad, Patna, and Gaya). We build fast websites, technical & local SEO, Google Search Ads, and Meta Ads billed transparently in INR.
+> LevelUpX is a results-focused Indian digital marketing agency. We build fast conversion websites, technical & local SEO, Google Search Ads, and Meta Ads billed transparently in INR with 100% client account ownership.
 
 ## Core Services
 - [Website Design & Speed](https://levelupx.pages.dev/services/website-design/): Lightweight, mobile-first business websites engineered for Indian 4G/5G networks and direct WhatsApp & phone leads.
-- [Technical & Local SEO](https://levelupx.pages.dev/services/seo/): Page-speed optimization, structured Schema.org markup, and Google Business Profile (Google Maps) ranking starting in INR.
-- [Google Ads (PPC)](https://levelupx.pages.dev/services/google-ads/): City-targeted search campaigns with strict negative keyword filtering to eliminate wasted INR spend.
-- [Meta Ads (Facebook & Instagram)](https://levelupx.pages.dev/services/meta-ads/): Reels creatives and Click-to-WhatsApp inquiry funnels for local clinics, showrooms, coaching centers, and brands.
+- [Technical & Local SEO](https://levelupx.pages.dev/services/seo/): Page-speed optimization, structured Schema.org markup, and Google Business Profile (Google Maps) ranking billed in INR.
+- [Google Ads (PPC)](https://levelupx.pages.dev/services/google-ads/): High-intent search campaigns with strict negative keyword filtering to eliminate wasted INR spend.
+- [Meta Ads (Facebook & Instagram)](https://levelupx.pages.dev/services/meta-ads/): Reels creatives and Click-to-WhatsApp inquiry funnels for clinics, showrooms, coaching institutes, and growing brands.
 - [Full Digital Marketing](https://levelupx.pages.dev/services/digital-marketing/): Integrated website, SEO, and paid ad retainers starting from ₹15,000/month in INR.
-- [Social Media Management](https://levelupx.pages.dev/services/social-media/): Consistent regional content across Instagram, Facebook, LinkedIn, and YouTube Shorts.
+- [Social Media Management](https://levelupx.pages.dev/services/social-media/): Consistent brand content across Instagram, Facebook, LinkedIn, and YouTube Shorts.
+
+## Blog & Practical Guides
+- [How to Get Traffic When Google AI Overviews Answer Without Clicks](https://levelupx.pages.dev/blog/google-search-zero-click-ai-overviews-seo/): Broad 'what is' blog posts are disappearing into AI summaries. Here is what still sends real phone calls and buyers to business websites in 2026.
+- [Instagram Reels Ads vs Static Posts: Which Lowers Cost Per WhatsApp Lead?](https://levelupx.pages.dev/blog/instagram-reels-vs-static-ads-whatsapp-leads/): Static discount graphics get cheap clicks from bored scrollers—and flood your WhatsApp with 'Price?' messages that never convert. Here is what changes when you test short vertical video.
+- [Why Small Google Ads Budgets Burn Out Before Noon (And How Negative Keywords Fix It)](https://levelupx.pages.dev/blog/google-ads-negative-keywords-waste-india/): Default Google Ads settings quietly spend your money on job seekers, free PDFs, and out-of-city searches by 11 AM. Here is how to lock down search terms cleanly.
+- [Why Slow WordPress Sites Lose Half Your Ad Budget Before the Page Opens](https://levelupx.pages.dev/blog/website-speed-4g-mobile-bounce-rate/): Paying ₹40 per Google Ad click to send a customer to a 7-second bloated page is burning cash. Here is what actually slows business sites down on mobile.
+- [7 Quiet Mistakes Keeping Your Google Business Profile Off the Map Pack](https://levelupx.pages.dev/blog/google-business-profile-ranking-mistakes/): Most businesses verify their Google Maps pin once and never touch it again—then wonder why newer competitors sit ahead of them in the top 3 results.
+- [Why Leads Go Cold in 15 Minutes: Fixing Your WhatsApp Follow-Up Gap](https://levelupx.pages.dev/blog/whatsapp-lead-response-time-conversion/): Most businesses blame Meta or Google Ads for 'bad leads' when prospects actually just messaged three competitors—and booked whoever answered first in two minutes.
+- [SEO vs Google Ads on a ₹25,000 Monthly Budget: Where Should a New Business Start?](https://levelupx.pages.dev/blog/seo-vs-google-ads-inr-budget-split/): With ₹25,000 a month total, trying to do everything poorly at the same time wastes money. Here is the honest cash-flow order that works.
+- [Meta Instant Forms vs Website Landing Pages: Stopping Junk Leads Without Killing Volume](https://levelupx.pages.dev/blog/meta-lead-forms-vs-landing-page-quality/): Autofilled Facebook forms fill up with people who forgot they even tapped your ad. Adding deliberate friction or moving to a fast landing page fixes lead quality fast.
+- [How to Track Real Phone Calls and WhatsApp Clicks Without Complex Analytics Setups](https://levelupx.pages.dev/blog/simple-ga4-call-tracking-small-business/): Page views and 'reach' look pretty on monthly slides, yet pay zero bills. Measuring three real user actions tells you exactly which rupee made money.
+- [5 Things You Must Own Before Hiring Any Digital Marketing Agency](https://levelupx.pages.dev/blog/agency-account-ownership-red-flags/): Too many businesses part ways with a vendor only to discover they don't own their domain login, ad history, or website files. Lock down ownership before Day 1.
 
 ## Agency Principles & Contact
-- [About LevelUpX & Durjoy](https://levelupx.pages.dev/about/): Direct founder/strategist access with 100% client ownership of domains, websites, and ad accounts.
+- [About LevelUpX](https://levelupx.pages.dev/about/): Direct strategist access with 100% client ownership of domains, websites, and ad accounts.
 - [Execution Blueprints](https://levelupx.pages.dev/work/): Grounded implementation structures covering Client Type, Bottleneck, What We Built, and Target Outcome.
 - [5-Step Process](https://levelupx.pages.dev/process/): Free initial audit through weekly INR reporting and scaling.
 - [FAQ](https://levelupx.pages.dev/faq/): Clear answers on INR pricing, timelines, and account ownership.

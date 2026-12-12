@@ -620,4 +620,39 @@
 
     render3D();
   }
+
+  // Interactive Blueprint Accordion (.bee-band / .bee-slat)
+  const beeSlats = document.querySelectorAll('.bee-slat');
+  if (beeSlats.length) {
+    const activateSlat = (targetSlat) => {
+      beeSlats.forEach((slat) => {
+        const isTarget = slat === targetSlat;
+        slat.classList.toggle('is-active', isTarget);
+        const btn = slat.querySelector('.bee-slat-toggle');
+        if (btn) btn.setAttribute('aria-expanded', isTarget ? 'true' : 'false');
+      });
+    };
+
+    beeSlats.forEach((slat) => {
+      const btn = slat.querySelector('.bee-slat-toggle');
+      if (btn) {
+        btn.addEventListener('click', () => activateSlat(slat));
+      }
+    });
+  }
+
+  // Floating Circular Back-to-Top Control
+  const backTopBtn = document.querySelector('.back-top');
+  if (backTopBtn) {
+    const toggleBackTop = () => {
+      backTopBtn.classList.toggle('is-visible', window.scrollY > 420);
+    };
+    window.addEventListener('scroll', toggleBackTop, { passive: true });
+    toggleBackTop();
+
+    backTopBtn.addEventListener('click', () => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    });
+  }
 })();
